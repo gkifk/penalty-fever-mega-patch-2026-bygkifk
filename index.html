@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Penalty Fever - Mega Patch 2026 (by gkifk)</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #111;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      font-family: Arial, sans-serif;
+      color: #fff;
+    }
+    #canvas {
+      width: 100%;
+      max-width: 800px;
+      aspect-ratio: 4 / 3;
+      background-color: #000;
+      box-shadow: 0 0 25px rgba(0,0,0,0.8);
+      display: block;
+    }
+    .barra {
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+    button {
+      background-color: #ff6600;
+      color: #fff;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #e65c00;
+    }
+    span {
+      font-size: 14px;
+      color: #aaa;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="canvas" oncontextmenu="event.preventDefault()"></canvas>
+
+  <div class="barra">
+    <span>Penalty Fever - Mega Patch 2026 | Made by gkifk</span>
+    <button onclick="document.getElementById('canvas').requestFullscreen()">Tela Cheia</button>
+  </div>
+
+  <script>
+    var Module = {
+      canvas: document.getElementById("canvas"),
+      arguments: ["penalty_fever.swf"],
+      locateFile: function(path) {
+        return path;
+      }
+    };
+  </script>
+  <script src="waflash.js"></script>
+</body>
+</html>
