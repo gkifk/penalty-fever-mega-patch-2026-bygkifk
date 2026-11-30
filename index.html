@@ -17,13 +17,15 @@
       font-family: Arial, sans-serif;
       color: #fff;
     }
-    #canvas {
+    #container {
       width: 100%;
       max-width: 800px;
       aspect-ratio: 4 / 3;
-      background-color: #000;
       box-shadow: 0 0 25px rgba(0,0,0,0.8);
-      display: block;
+    }
+    ruffle-player {
+      width: 100%;
+      height: 100%;
     }
     .barra {
       margin-top: 12px;
@@ -50,22 +52,35 @@
   </style>
 </head>
 <body>
-  <canvas id="canvas" oncontextmenu="event.preventDefault()"></canvas>
+  <div id="container"></div>
 
   <div class="barra">
     <span>Penalty Fever - Mega Patch 2026 | Made by gkifk</span>
-    <button onclick="document.getElementById('canvas').requestFullscreen()">Tela Cheia</button>
+    <button onclick="document.querySelector('ruffle-player').enterFullscreen()">Tela Cheia</button>
   </div>
 
   <script>
-    var Module = {
-      canvas: document.getElementById("canvas"),
-      arguments: ["penalty_fever.swf"],
-      locateFile: function(path) {
-        return path;
-      }
+    window.RufflePlayer = window.RufflePlayer || {};
+    window.RufflePlayer.config = {
+      "publicPath": "./",
+      "autoplay": "on",
+      "unmuteOverlay": "hidden",
+      "quality": "high",
+      "letterbox": "on",
+      "scale": "showAll",
+      "forceScale": true,
+      "frameRate": 60,
+      "wmode": "direct"
     };
   </script>
-  <script src="waflash.js"></script>
+  <script src="ruffle.js"></script>
+  <script>
+    window.addEventListener("load", () => {
+      const ruffle = window.RufflePlayer.newest();
+      const player = ruffle.createPlayer();
+      document.getElementById("container").appendChild(player);
+      player.load("penalty_fever.swf?v=3");
+    });
+  </script>
 </body>
 </html>
